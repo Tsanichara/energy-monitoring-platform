@@ -47,3 +47,6 @@ logs/
 #Excluded dirs
 influxdb_data/
 volume-data/
+
+.env
+.env.*
