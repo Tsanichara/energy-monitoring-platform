@@ -18,7 +18,6 @@ public class UserService {
     }
 
     public UserDto createUser(UserDto userDto) {
-        log.info("Creating user: {}", userDto);
         
         final User createdUser = User.builder()
                 .firstName(userDto.getFirstName())
@@ -46,7 +45,6 @@ public class UserService {
     }
 
     public UserDto getUserById(Long id) {
-        log.info("Fetching user with id: {}", id);
         User user = userRepository.findById(id).orElse(null);
         if (user == null) {
             return null;
@@ -55,7 +53,6 @@ public class UserService {
     }
 
     public void updateUser(Long id, UserDto userDto) {
-        log.info("Updating user with id: {}", id);
         User existingUser = userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found with id: " + id));
         
         existingUser.setFirstName(userDto.getFirstName());
@@ -68,7 +65,6 @@ public class UserService {
     }
 
     public void deleteUser(Long id) {
-        log.info("Deleting user with id: {}", id);
         User existingUser = userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found with id: " + id));
         userRepository.delete(existingUser);
     }
