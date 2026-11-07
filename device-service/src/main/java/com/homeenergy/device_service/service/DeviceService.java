@@ -21,6 +21,34 @@ public class DeviceService {
         return mapToDto(device);
     }
 
+    public DeviceDto createDevice(DeviceDto deviceDto) {
+        Device device = Device.builder()
+                .name(deviceDto.getName())
+                .type(deviceDto.getType())
+                .location(deviceDto.getLocation())
+                .userId(deviceDto.getUserId())
+                .build();
+        Device savedDevice = deviceRepository.save(device);
+        return mapToDto(savedDevice);
+    }
+
+    public DeviceDto updateDevice(Long id, DeviceDto deviceDto) {
+        Device device = deviceRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Device not found"));
+        device.setName(deviceDto.getName());
+        device.setType(deviceDto.getType());
+        device.setLocation(deviceDto.getLocation());
+        device.setUserId(deviceDto.getUserId());
+        Device updatedDevice = deviceRepository.save(device);
+        return mapToDto(updatedDevice);
+    }
+
+    public void deleteDevice(Long id) {
+        Device device = deviceRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Device not found"));
+        deviceRepository.delete(device);
+    }
+
     private DeviceDto mapToDto(Device device) {
         return DeviceDto.builder()
                 .id(device.getId())
