@@ -1,6 +1,7 @@
 package com.homeenergy.device_service.service;
 
 import com.homeenergy.device_service.dto.DeviceDto;
+import com.homeenergy.device_service.exception.DeviceNotFoundException;
 
 import org.springframework.stereotype.Service;
 import com.homeenergy.device_service.repository.DeviceRepository;
@@ -17,7 +18,7 @@ public class DeviceService {
 
     public DeviceDto getDeviceById(Long id) {
         Device device = deviceRepository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Device not found"));
+        .orElseThrow(() -> new DeviceNotFoundException("Device not found with id " + id));
         return mapToDto(device);
     }
 
@@ -34,7 +35,7 @@ public class DeviceService {
 
     public DeviceDto updateDevice(Long id, DeviceDto deviceDto) {
         Device device = deviceRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Device not found"));
+                .orElseThrow(() -> new DeviceNotFoundException("Device not found with id " + id));
         device.setName(deviceDto.getName());
         device.setType(deviceDto.getType());
         device.setLocation(deviceDto.getLocation());
@@ -45,7 +46,7 @@ public class DeviceService {
 
     public void deleteDevice(Long id) {
         Device device = deviceRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Device not found"));
+                .orElseThrow(() -> new DeviceNotFoundException("Device not found with id " + id));
         deviceRepository.delete(device);
     }
 
