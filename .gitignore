@@ -47,6 +47,7 @@ logs/
 #Excluded dirs
 influxdb_data/
 volume-data/
+docker/kafka_data/
 
 .env
 .env.*
