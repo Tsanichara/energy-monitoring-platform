@@ -1,4 +1,4 @@
-package com.homeenergy.alert_service.kafka.event;
+package com.homeenergy.kafka.event;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
