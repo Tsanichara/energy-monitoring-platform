@@ -3,6 +3,8 @@ package com.homeenergy.device_service.service;
 import com.homeenergy.device_service.dto.DeviceDto;
 import com.homeenergy.device_service.exception.DeviceNotFoundException;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import com.homeenergy.device_service.repository.DeviceRepository;
 import com.homeenergy.device_service.entity.Device;
@@ -58,5 +60,12 @@ public class DeviceService {
                 .location(device.getLocation())
                 .userId(device.getUserId())
                 .build();
+    }
+
+    public List<DeviceDto> getAllDevicesForUser(Long userId) {
+        List<Device> devices = deviceRepository.findAllByUserId(userId);
+        return devices.stream()
+                .map(this::mapToDto)
+                .toList();
     }
 }
