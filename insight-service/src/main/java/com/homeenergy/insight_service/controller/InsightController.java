@@ -19,9 +19,9 @@ public class InsightController {
         this.insightService = insightService;
     }
 
-    @GetMapping("/saving-tips/{userId}")
-    public ResponseEntity<InsightDto> getSavingTips(@PathVariable Long userId) {
-        final InsightDto insight = insightService.getSavingTips(userId);
+    @GetMapping("/savings-tips/{userId}")
+    public ResponseEntity<InsightDto> getSavingsTips(@PathVariable Long userId) {
+        final InsightDto insight = insightService.getSavingsTips(userId);
         return ResponseEntity.ok(insight);
     }
 
