@@ -111,7 +111,7 @@ public class UsageService {
                 }
                 deviceEnergy.setUserId(deviceResponse.userId());
             } catch (Exception e) {
-                log.warn("Failed to fetch device for ID: {}", deviceEnergy.getDeviceId());
+                log.warn("Failed to fetch device for ID: {}", deviceEnergy.getDeviceId(), e);
             }
         }
 
