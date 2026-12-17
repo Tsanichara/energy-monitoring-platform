@@ -22,15 +22,19 @@ within each module. Keep changes scoped to the requested behavior.
 
 ## Local infrastructure
 
-`docker-compose.yaml` starts MySQL, Kafka, Kafka UI, InfluxDB, and Mailpit;
-the Spring applications run separately. Compose and several services read
-credentials from the ignored root `.env`. Never commit credentials or local
-service data.
+`docker-compose.yaml` starts MySQL, Kafka, Kafka UI, InfluxDB, Mailpit, and
+Keycloak with its own MySQL database; the Spring applications run separately.
+Compose and several services read credentials from the ignored root `.env`.
+Never commit credentials or local service data.
 
 - Kafka uses `localhost:9094` from host applications and `kafka:9092` from
   containers on the Compose network. Kafka UI is on port 8070.
 - InfluxDB is on port 8072, with organization `homeenergy` and bucket
   `usage-bucket`. Mailpit uses SMTP port 1025 and UI port 8025.
+- Keycloak runs in development mode on port 8091 and reads its database and
+  initial admin credentials from `.env`. Its MySQL data persists under
+  `volume-data/mysql_keycloak_data`; changing initialization variables does
+  not update credentials already stored in that database.
 - The insight service is configured to use Ollama model `deepseek-coder` and
   does not pull it automatically. Model availability is an external prerequisite.
 - The ingestion simulator can generate significant traffic; avoid starting
