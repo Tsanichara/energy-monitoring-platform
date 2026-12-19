@@ -67,6 +67,10 @@ keep affected entities and services consistent.
 
 ## Validation
 
+The user, device, ingestion, usage, and insight services expose Swagger UI at
+`http://localhost:<service-port>/swagger-ui/index.html` and OpenAPI JSON at
+`http://localhost:<service-port>/v3/api-docs` when running.
+
 Run the smallest relevant tests from the changed module, for example
 `mvn test` or `mvn -Dtest=DeviceServiceRoutesTest test` from `api-gateway`.
 Maven wrapper scripts are present in each module; use them if their wrapper
