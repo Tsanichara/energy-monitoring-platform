@@ -1,7 +1,7 @@
 # Home Energy Tracker
 
 Home Energy Tracker is a Spring Boot microservices project for collecting
-simulated device energy readings, tracking usage, sending threshold alerts,
+device energy readings, tracking usage, sending threshold alerts,
 and generating AI-assisted insights. It includes an API gateway, event-driven
 processing with Kafka, time-series storage with InfluxDB, and monitoring with
 Prometheus and Grafana.
@@ -23,8 +23,8 @@ Client -> API Gateway -> User / Device / Ingestion / Insight services
 ```
 
 Ingestion publishes readings to the `energy-usage` Kafka topic. The usage
-service consumes them and writes them to InfluxDB. Every 10 seconds, it sums
-the preceding hour of readings, looks up device owners and user thresholds,
+service consumes them and writes them to InfluxDB. It periodically sums
+recent readings, looks up device owners and user thresholds,
 and publishes an `energy-alerts` event when an enabled threshold is exceeded.
 The alert service sends email through Mailpit and records the result in MySQL.
 The insight service requests the last three days of usage and sends it to a
@@ -152,12 +152,11 @@ mvn -f .\insight-service\pom.xml spring-boot:run
 mvn -f .\api-gateway\pom.xml spring-boot:run
 ```
 
-**Simulator:** Both ingestion simulators start automatically. With the
-default configuration, each schedules up to 1,000 requests every five
-seconds; their device IDs are generated independently of the records in
-MySQL. This can create substantial traffic and Kafka backlog, and readings
-for nonexistent devices cannot be associated with users. Adjust the
-`simulation.*` properties in the ingestion service for your local environment.
+**Local testing:** Both ingestion simulators start automatically and can
+generate substantial traffic and Kafka backlog. Their generated device IDs
+may not match records in MySQL, so some readings cannot be associated with
+users. Adjust the `simulation.*` properties in the ingestion service for your
+local environment.
 
 ## API reference
 
