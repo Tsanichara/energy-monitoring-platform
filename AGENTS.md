@@ -70,6 +70,8 @@ keep affected entities and services consistent.
 The user, device, ingestion, usage, and insight services expose Swagger UI at
 `http://localhost:<service-port>/swagger-ui/index.html` and OpenAPI JSON at
 `http://localhost:<service-port>/v3/api-docs` when running.
+The gateway aggregates those documents at `http://localhost:9000/swagger-ui.html`.
+It proxies usage documentation but does not currently route usage API calls.
 
 Run the smallest relevant tests from the changed module, for example
 `mvn test` or `mvn -Dtest=DeviceServiceRoutesTest test` from `api-gateway`.

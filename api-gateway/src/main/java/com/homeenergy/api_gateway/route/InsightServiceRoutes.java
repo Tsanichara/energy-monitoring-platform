@@ -9,6 +9,7 @@ import org.springframework.web.servlet.function.ServerResponse;
 import static org.springframework.cloud.gateway.server.mvc.handler.GatewayRouterFunctions.route;
 import static org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions.http;
 import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.uri;
+import static org.springframework.cloud.gateway.server.mvc.filter.FilterFunctions.setPath;
 import java.net.URI;
 import org.springframework.cloud.gateway.server.mvc.filter.CircuitBreakerFilterFunctions;
 @Configuration
@@ -32,6 +33,15 @@ public class InsightServiceRoutes {
         request-> ServerResponse.status(HttpStatus.SERVICE_UNAVAILABLE)
                 .body("Insight service is down"))
         .build();
+    }
+
+    @Bean
+    public RouterFunction<ServerResponse> insightSwaggerRoute() {
+        return route("insight-service-api-docs")
+                .route(RequestPredicates.path("/docs/insight-service/v3/api-docs"), http())
+                .before(uri("http://localhost:8085"))
+                .filter(setPath("/v3/api-docs"))
+                .build();
     }
 
 }
