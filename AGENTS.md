@@ -31,6 +31,9 @@ Never commit credentials or local service data.
   containers on the Compose network. Kafka UI is on port 8070.
 - InfluxDB is on port 8072, with organization `homeenergy` and bucket
   `usage-bucket`. Mailpit uses SMTP port 1025 and UI port 8025.
+- Prometheus scrapes `/actuator/prometheus` on each host-run service and the
+  gateway. Metrics use the Spring application name as the `application` tag
+  for the provisioned Grafana dashboard.
 - Keycloak runs in development mode on port 8091 and reads its database and
   initial admin credentials from `.env`. Its MySQL data persists under
   `volume-data/mysql_keycloak_data`; changing initialization variables does
